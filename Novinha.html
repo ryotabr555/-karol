@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para a Karol: Chuva de Amor!</title>
+    <audio>
+          <audio id="background-music" loop>
+        <source src="Só Você.mp3.mp3" type="audio/mp3">
+        Seu navegador não suporta a tag de áudio.
+    </audio>
+
+    <script>
+        const music = document.getElementById('background-music');
+
+        // Esta função tenta tocar a música
+        function playMusic() {
+            const playPromise = music.play();
+
+            // Lida com a promessa para evitar erros em navegadores modernos
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    // Autoplay iniciou com sucesso!
+                }).catch(error => {
+                    // Autoplay foi bloqueado. Tenta tocar com um clique do usuário.
+                    console.log('Autoplay bloqueado. A música vai tocar com o primeiro clique na tela.');
+                    document.body.addEventListener('click', () => {
+                        music.play().catch(e => console.log('Erro ao tentar tocar a música: ', e));
+                    }, { once: true }); // Executa apenas uma vez
+                });
+            }
+        }
+        
+        // Tenta tocar a música assim que a página carregar
+        playMusic();
+    </script>
+
+    </audio>
+    <style>
+    
+        body {
+            margin: 0;
+            overflow: hidden; /* Esconde a barra de rolagem */
+            background-color: #000033; /* Fundo azul escuro de fallback */
+            color: #fff;
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Fonte mais divertida */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+
+            /* --- ESTILOS DA IMAGEM DE FUNDO --- */
+            background-image: url(IMG-20250919-WA0137.jpg); /* <-- SUBSTITUA PELA URL DA FOTO! */
+            background-size: cover; /* Ajusta a imagem para cobrir toda a área */
+            background-position: center; /* Centraliza a imagem */
+            background-repeat: no-repeat; /* Impede que a imagem se repita */
+            /* --- FIM DOS ESTILOS DA IMAGEM DE FUNDO --- */
+
+            /* Adiciona uma sobreposição escura para o texto se destacar, se necessário */
+            position: relative;
+        }
+
+        body::before { /* Sobreposição escura */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* Preto com 40% de opacidade */
+            z-index: -1; /* Fica abaixo do conteúdo, mas acima da imagem */
+        }
+
+        /* Contêiner da chuva */
+        .love-container {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0; /* Garante que a chuva esteja acima da sobreposição */
+        }
+
+        .love-drop {
+            position: absolute;
+            font-size: 1.2em;
+            color: #ff99cc; /* Rosa claro */
+            opacity: 0;
+            animation: fall 10s linear infinite; /* Animação de queda */
+            white-space: nowrap;
+            pointer-events: none;
+            left: var(--x-pos); /* Posição horizontal controlada por JS */
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5); /* Sombra para o texto da chuva */
+        }
+
+        .love-drop:nth-child(2n) { animation-delay: 1s; font-size: 1.5em; color: #ff6699; }
+        .love-drop:nth-child(3n) { animation-delay: 2s; font-size: 1em; color: #ffb3e6; }
+        .love-drop:nth-child(4n) { animation-delay: 3s; font-size: 1.8em; color: #ff3366; }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        #main-message {
+            position: relative;
+            z-index: 100;
+            font-size: 8vw;
+            font-weight: bold;
+            color: #ff0000;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.8), 0 0 25px rgba(255, 0, 0, 0.6), 0 0 35px rgba(255, 0, 0, 0.4); /* Mais sombra para o texto principal */
+            letter-spacing: 5px;
+            animation: pulse-and-glow 2s infinite alternate;
+            text-align: center;
+        }
+
+        @keyframes pulse-and-glow {
+            0% { transform: scale(1); text-shadow: 0 0 15px rgba(255, 0, 0, 0.8), 0 0 25px rgba(255, 0, 0, 0.6); }
+            100% { transform: scale(1.05); text-shadow: 0 0 20px rgba(255, 0, 0, 1), 0 0 30px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 0, 0, 0.6); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-message">Karol <span class="heart-icon">❤</span> Eu Te Amo</div>
+    <div class="love-container"></div>
+
+    <script>
+        const loveContainer = document.querySelector('.love-container');
+        const messages = ["Eu te amo!", "Minha princesa!", "Você é tudo pra mim!","Meu amor!", "Eu te amo]"];
+
+        function createLoveDrop() {
+            const drop = document.createElement('div');
+            drop.classList.add('love-drop');
+            drop.textContent = messages[Math.floor(Math.random() * messages.length)];
+
+            const startX = Math.random() * 100;
+            drop.style.setProperty('--x-pos', `${startX}%`);
+            
+            drop.style.animationDuration = `${Math.random() * 8 + 5}s`;
+            drop.style.animationDelay = `${Math.random() * 7}s`;
+
+            loveContainer.appendChild(drop);
+
+            drop.addEventListener('animationend', () => {
+                drop.remove();
+            });
+        }
+
+        setInterval(createLoveDrop, 1200);
+    </script>
+
+</body>
+</html>
